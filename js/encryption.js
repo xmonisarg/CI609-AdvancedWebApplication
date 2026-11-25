@@ -10,6 +10,8 @@ function deriveKey(pin, saltHex) {
     });
 }
 
+// Encrypts the data from the JSON parse for the mood entries
+
 function encryptData(key, data) {
     const iv = CryptoJS.lib.WordArray.random(16);
     const encrypted = CryptoJS.AES.encrypt(JSON.stringify(data), key, { iv: iv });
@@ -24,6 +26,8 @@ function decryptData(key, stored) {
     if (!text) throw new Error("Could not decrypt");
     return JSON.parse(text);
 }
+
+// Encrypts the PIN, by setting it at the start using the sessionkey as the key and uses it for the future with the unlock
 
 function setPin(pin) {
     const saltHex = CryptoJS.lib.WordArray.random(16).toString();
@@ -41,6 +45,8 @@ function unlock(pin) {
     sessionKey = key;
     return true;
 }
+
+// Saves the mood entries, and loads the mood entries in the future based of the session key 
 
 function saveEntry(entry) {
     const stored = JSON.parse(localStorage.getItem("entries") || "[]");
