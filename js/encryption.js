@@ -10,6 +10,7 @@ function deriveKey(pin, saltHex) {
     });
 }
 
+// Encrypts data with the key that user sets. Stored in localstorage on the user browser. 
 function encryptData(key, data) {
     const iv = CryptoJS.lib.WordArray.random(16);
     const encrypted = CryptoJS.AES.encrypt(JSON.stringify(data), key, { iv: iv });
