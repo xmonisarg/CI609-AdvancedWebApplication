@@ -28,12 +28,13 @@ h1 {
   text-align: center;
 }
 
+/* Form for the mood buttons and the entries */
+
 .mood-buttons {
   display: flex;
   justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
-  
 }
 
 .mood-btn {
@@ -64,7 +65,6 @@ h1 {
 
   background-color: white;
   border: 2px solid #333;
-  
 }
 
 .mood-form input {
@@ -74,6 +74,8 @@ h1 {
   font-size: 1rem;
 }
 
+/* Hides the app with the pin until it is unlocked with it */
+
 .pin-login,
 #mood-app {
   text-align: center;
@@ -81,4 +83,57 @@ h1 {
 
 [hidden] {
   display: none !important;
+}
+
+/* Mobile Phone Responsive Sizing */
+
+@media (max-width: 900px) {
+  .mood-form {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    margin: 20px auto;
+  }
+
+  .mood-form input {
+    flex: none;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mood-form > .mood-btn {
+    width: 100%;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  body {
+    font-size: 1em;
+  }
+
+  .background {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .weather-info {
+    font-size: 1.05em;
+  }
+
+  .mood-btn {
+    padding: 12px 14px; 
+  }
+
+  .pin-login input {
+    width: 100%;
+    max-width: 300px;
+    box-sizing: border-box;
+    padding: 12px;
+    font-size: 1rem; 
+  }
 }

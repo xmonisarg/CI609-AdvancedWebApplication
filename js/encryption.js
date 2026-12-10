@@ -10,8 +10,7 @@ function deriveKey(pin, saltHex) {
     });
 }
 
-// Encrypts the data from the JSON parse for the mood entries
-
+// Encrypts data with the key that user sets. Stored in localstorage on the user browser. 
 function encryptData(key, data) {
     const iv = CryptoJS.lib.WordArray.random(16);
     const encrypted = CryptoJS.AES.encrypt(JSON.stringify(data), key, { iv: iv });
