@@ -98,7 +98,7 @@ h1 {
   .mood-form input {
     flex: none;
     min-width: 0;
-    width: 100%;
+    width: 80%;
     box-sizing: border-box;
   }
 
