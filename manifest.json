@@ -3,10 +3,43 @@
     "short_name": "Mind",
     "icon": [
         {
-            "src": "icons/sun-shower528.png",
-            "sizes": "528x528",
+            "src": "icons/sun-shower512.png",
+            "sizes": "512x512",
             "type": "image/png"
+        },
+        {
+            "src": "icons/sun-shower384.png",
+            "sizes": "384x384",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/sun-shower1024.png",
+            "sizes": "1024x1024",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/sun-shower192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/sun-shower144.png",
+            "sizes": "144x144",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/sun-shower-maskable.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
         }
-    ]
+    ],
 
+    "start_url": "https://msp53.brighton.domains/ci609/assignment1/index.html",
+    "id": "/ci609/assignment1/index.html",
+    "display": "standalone",
+    "background_color": "#4996ee",
+    "theme-color": "#4996ee",
+    "scope": "/ci609/assignment1/",
+    "description": "Mood Entry Tracker where you can track and log moods, with a weather function to correlate with your moods"
 }
