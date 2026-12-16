@@ -20,6 +20,14 @@ if (isFirstRun) {
     loginBtn.textContent = "Set PIN";
 }
 
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err =>
+      console.error('Service worker registration failed:', err)
+    );
+  });
+}
+
 // Show the app
 function showApp() {
     pinLogin.style.display = "none";
