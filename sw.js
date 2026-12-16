@@ -1,4 +1,4 @@
-const CACHE = 'mind-app-v1'; // bump this on every deploy
+const CACHE = 'mind-app-v1'; 
 const APP_SHELL = [
   './',
   './index.html',
@@ -25,13 +25,15 @@ self.addEventListener('activate', event => {
   );
 });
 
+// Fetch handler: Cache for the app files, and then use the network for the API. If the app is offline it will return an error message
+// that the weather could be not fetched.
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
 
-  // Weather: never cache; return JSON your getWeather() already understands
+  // Weather: It will use the network first from the PHP however will fallback to use for the offline mode of the app.
   if (url.pathname.endsWith('/weather.php')) {
     event.respondWith(
       fetch(req).catch(() =>
@@ -44,7 +46,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Same-origin app files: cache first, fall back to network
+  // App files: cache first, fall back to network
   if (url.origin === location.origin) {
     event.respondWith(
       caches.match(req).then(cached => {
