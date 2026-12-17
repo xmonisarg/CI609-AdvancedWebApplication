@@ -20,14 +20,6 @@ if (isFirstRun) {
     loginBtn.textContent = "Set PIN";
 }
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err =>
-      console.error('Service worker registration failed:', err)
-    );
-  });
-}
-
 // Show the app
 function showApp() {
     pinLogin.style.display = "none";
@@ -120,6 +112,8 @@ function entryToText(entry) {
     return `${entry.date}: ${entry.mood}${note} (${entry.weather})`;
 }
 
+// Share an entry using the Web Share API or fallback to clipboard
+
 async function shareEntry(entry) {
     const text = entryToText(entry);
     share.textContent = "";
@@ -146,13 +140,14 @@ async function shareEntry(entry) {
     }
 }
 
+// Render entries in the reverse order, recent mood entry will be shown first
 function renderEntries() {
     entriesList.textContent = "";
     loadEntries().reverse().forEach(entry => {
         const li = document.createElement("li");
         li.textContent = entryToText(entry) + " ";
 
-        const shareBtn = document.createElement("button");
+        const shareBtn = document.createElement("button"); 
         shareBtn.type = "button";
         shareBtn.className = "mood-btn";
         shareBtn.textContent = "Share";
@@ -161,4 +156,12 @@ function renderEntries() {
         li.appendChild(shareBtn);
         entriesList.appendChild(li);
     });
+}
+// Register the service worker for the app to work offline and link to the service worker script.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err =>
+      console.error('Service worker registration failed:', err)
+    );
+  });
 }

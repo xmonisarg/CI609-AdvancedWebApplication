@@ -1,3 +1,4 @@
+// It will cache the app and the weather API response if offline mode. It will update once it goes online and cache the new response
 const CACHE = 'mind-app-v1'; 
 const APP_SHELL = [
   './',
@@ -8,6 +9,8 @@ const APP_SHELL = [
   './manifest.json'
 ];
 
+// Cache the app for offline mode
+
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE).then(cache => cache.addAll(APP_SHELL))
@@ -15,6 +18,7 @@ self.addEventListener('install', event => {
   self.skipWaiting();
 });
 
+// Activates the service worker and removes any old cache's the app may have used. 
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
